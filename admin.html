@@ -1,23 +1,17 @@
-<!doctype html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#070d1d"><meta name="robots" content="noindex, nofollow"><title>Админ-панель — BluePhoneSIM</title><link rel="stylesheet" href="styles.css"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script></head>
-<body class="admin-body">
-<header class="topbar wrap"><a class="brand" href="index.html"><img class="brand-avatar" src="assets/game-icon.png" alt=""><span>BluePhoneSIM<small>ADMINISTRATION</small></span></a><a class="text-link" href="index.html">← На сайт</a></header>
-<main class="admin-wrap">
-  <div class="admin-heading"><div class="eyebrow">CONTROL CENTER</div><h1>Панель управления</h1><p>Добавляй версию, описание, список изменений и APK-файл.</p></div>
-  <section class="panel" id="login-panel"><h2>Вход администратора</h2><p class="muted">Вход через аккаунт администратора Supabase.</p><form id="login-form" class="form"><label>Email<input type="email" id="email" autocomplete="username" required placeholder="name@example.com" value="bluephonesimulator@gmail.com"></label><label>Пароль<input type="password" id="password" autocomplete="current-password" required placeholder="Пароль Supabase"></label><button class="button button-dark" type="submit">Войти</button><div class="form-message" id="login-message"></div></form></section>
-  <section class="panel hidden" id="editor-panel">
-    <div class="panel-top"><div><div class="eyebrow">RELEASE MANAGER</div><h2>Новая публикация</h2></div><button class="button button-outline" id="logout-button" type="button">Выйти</button></div>
-    <form id="release-form" class="form">
-      <label>Версия<input id="version" required placeholder="Например, 2.1.0"></label>
-      <label>Краткое описание<textarea id="description" rows="3" required placeholder="Что нового в этой версии?"></textarea></label>
-      <label>Список изменений<textarea id="changes" rows="6" placeholder="Каждое изменение — с новой строки"></textarea><small>Каждая строка станет отдельным пунктом.</small></label>
-      <label>APK-файл<input id="apk-file" type="file" accept=".apk,application/vnd.android.package-archive"></label>
-      <label class="check-label"><input id="publish-now" type="checkbox" checked> Опубликовать сразу после сохранения</label>
-      <button class="button button-dark" type="submit" id="publish-button">Сохранить публикацию</button>
-      <div class="form-message" id="publish-message"></div>
-    </form>
-    <div class="admin-releases"><h3>Последние публикации</h3><div id="admin-release-list" class="empty-state">Загрузка…</div></div>
-  </section>
-  
-</main>
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#070d1d"><meta name="robots" content="noindex, nofollow"><title>Админ-панель — BPS dw</title><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="bps.css"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script></head>
+<body class="admin-body"><header class="topbar wrap"><a class="brand" href="index.html"><span class="brand-mark">B</span><span>BPS dw<small>ADMIN</small></span></a><a class="text-link" href="index.html">← На сайт</a></header>
+<main class="admin-wrap"><div class="admin-heading"><div class="eyebrow">CONTROL CENTER</div><h1>Панель управления</h1></div>
+<section class="panel" id="login-panel"><h2>Вход администратора</h2><form id="login-form" class="form"><label>Email<input type="email" id="email" autocomplete="username" required value="bluephonesimulator@gmail.com"></label><label>Пароль<input type="password" id="password" autocomplete="current-password" required placeholder="Пароль Supabase"></label><button class="button button-dark" type="submit">Войти</button><div class="form-message" id="login-message"></div></form></section>
+<section class="hidden" id="editor-panel"><div class="tabs"><button class="tab on" data-tab="apps">Приложения</button><button class="tab" data-tab="releases">Релизы BluePhoneSIM</button><button class="tab" id="logout-button" style="margin-left:auto">Выйти</button></div>
+<div class="panel" id="tab-apps"><h2 id="app-form-title">Новое приложение</h2>
+<form id="app-form" class="form"><div class="form-grid"><label>Название<input id="a-name" required></label><label>Тип<input id="a-type" list="types" required placeholder="Android-игра, Калькулятор…"><datalist id="types"><option value="Android-игра"><option value="Калькулятор"><option value="Утилита"></datalist></label></div>
+<div class="form-grid"><label>Версия<input id="a-version" placeholder="1.0.0"></label><label>Порядок в каталоге<input id="a-sort" type="number" value="100"></label></div>
+<label>Описание<textarea id="a-desc" rows="3" required></textarea></label><label>Что нового в релизе<textarea id="a-notes" rows="3"></textarea></label>
+<div class="form-grid"><label>Иконка (изображение)<input id="a-icon" type="file" accept="image/*"></label><label>APK-файл<input id="a-apk" type="file" accept=".apk"></label></div>
+<label>Или ссылка на скачивание<input id="a-link" type="url" placeholder="https://…"><small>Если загружен APK, он имеет приоритет. При редактировании пустые файлы не заменяют старые.</small></label>
+<label class="check-label"><input id="a-pub" type="checkbox" checked> Опубликовано</label>
+<div style="display:flex;gap:10px"><button class="button button-dark" id="a-save" type="submit">Сохранить</button><button class="button button-outline hidden" id="a-cancel" type="button">Отмена</button></div><div class="form-message" id="a-msg"></div></form>
+<div class="admin-releases"><h3>Каталог</h3><div id="app-list" class="empty-state">Загрузка…</div></div></div>
+<div class="panel hidden" id="tab-releases"><h2>Новая публикация BluePhoneSIM</h2><form id="release-form" class="form"><label>Версия<input id="version" required placeholder="2.1.3"></label><label>Краткое описание<textarea id="description" rows="3" required></textarea></label><label>Список изменений<textarea id="changes" rows="6" placeholder="Каждое изменение — с новой строки"></textarea></label><label>APK-файл<input id="apk-file" type="file" accept=".apk"></label><label class="check-label"><input id="publish-now" type="checkbox" checked> Опубликовать сразу</label><button class="button button-dark" id="publish-button" type="submit">Сохранить публикацию</button><div class="form-message" id="publish-message"></div></form>
+<div class="admin-releases"><h3>Публикации</h3><div id="admin-release-list" class="empty-state">Загрузка…</div></div></div></section></main>
 <script src="config.js"></script><script src="admin.js"></script></body></html>
