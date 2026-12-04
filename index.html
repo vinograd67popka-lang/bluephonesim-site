@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8fb">
+  <meta name="description" content="BluePhoneSIM — кликер с кейсами, из которых выпадают телефоны.">
+  <title>BluePhoneSIM — официальный сайт</title>
+  <link rel="icon" href="assets/avatar-placeholder.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <header class="topbar wrap">
+    <a class="brand" href="#top" aria-label="BluePhoneSIM — главная"><span class="brand-mark">B</span><span>BluePhoneSIM</span></a>
+    <nav aria-label="Основная навигация"><a href="#about">Об игре</a><a href="#updates">Обновления</a></nav>
+    <a class="button button-dark button-small" href="#download">Скачать <span>↗</span></a>
+  </header>
+
+  <main id="top">
+    <section class="hero wrap">
+      <div class="hero-orb orb-one"></div><div class="hero-orb orb-two"></div>
+      <div class="hero-content reveal">
+        <div class="eyebrow"><span class="status-dot"></span> ОФИЦИАЛЬНЫЙ САЙТ</div>
+        <h1>BluePhone<span>SIM</span></h1>
+        <p class="hero-description">Кликер с кейсами, из которых выпадают телефоны.</p>
+        <div class="hero-actions">
+          <a class="button button-dark" href="#download">Скачать игру <span>↓</span></a>
+          <a class="quiet-link" href="https://t.me/BPhoneSIM" target="_blank" rel="noreferrer">Telegram <span>↗</span></a>
+        </div>
+        <div class="platform-note">ANDROID</div>
+      </div>
+      <div class="hero-decoration" aria-hidden="true"><div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="orbit-core">B<span>.</span></div><i class="spark spark-a"></i><i class="spark spark-b"></i><i class="spark spark-c"></i></div>
+      <div class="hero-bottom"><span>BLUEPHONESIM</span><span>ОТКРЫВАЙ · СОБИРАЙ</span></div>
+    </section>
+
+    <section class="about wrap reveal" id="about">
+      <div class="section-kicker">01 / ОБ ИГРЕ</div>
+      <div class="about-copy"><h2>Открывай кейсы.<br><span>Получай телефоны.</span></h2><p>BluePhoneSIM — мобильный кликер, в котором ты открываешь кейсы и получаешь из них телефоны.</p></div>
+    </section>
+
+    <section class="download-section" id="download">
+      <div class="download-inner wrap reveal">
+        <div class="download-copy"><div class="section-kicker light">02 / ЗАГРУЗКА</div><h2 id="download-title">BluePhoneSIM</h2><p id="download-description">Последняя версия игры появится здесь.</p><div class="version-line"><span id="version-label">Версия не опубликована</span><span id="release-date"></span></div></div>
+        <div class="download-actions"><a class="button button-light disabled" id="apk-link" href="#" aria-disabled="true">APK пока нет <span>↓</span></a><a class="download-telegram" href="https://t.me/BPhoneSIM" target="_blank" rel="noreferrer">Или скачай в Telegram ↗</a></div>
+      </div>
+    </section>
+
+    <section class="updates wrap reveal" id="updates">
+      <div class="updates-heading"><div><div class="section-kicker">03 / CHANGELOG</div><h2>Обновления</h2></div><p>История версий BluePhoneSIM.</p></div>
+      <div id="updates-list" class="updates-list"><div class="empty-state">Обновлений пока нет.</div></div>
+    </section>
+  </main>
+
+  <footer class="footer wrap">
+    <a class="footer-brand" href="#top"><span class="brand-mark">B</span><span>BluePhoneSIM</span></a>
+    <div class="footer-links"><a href="https://t.me/BPhoneSIM" target="_blank" rel="noreferrer">Telegram ↗</a><a href="https://youtube.com/@bluephonesimulator" target="_blank" rel="noreferrer">YouTube ↗</a><a href="https://www.tiktok.com/@bluephonesim" target="_blank" rel="noreferrer">TikTok ↗</a><a href="mailto:bluephonesimulator@gmail.com">Почта ↗</a></div>
+    <span class="copyright">© <span id="year"></span></span>
+  </footer>
+  <script src="config.js"></script><script src="app.js"></script>
+</body>
+</html>
