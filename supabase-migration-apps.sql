@@ -42,3 +42,7 @@ insert into public.apps (slug, name, type, description, published, sort_order)
 values ('bluephonesim', 'BluePhoneSIM', 'Android-игра', 'Кликер с кейсами, из которых выпадают телефоны.', true, 10)
 on conflict (slug) do nothing;
 notify pgrst, 'reload schema';
+-- BluePhoneSIM как обычное приложение: переносим текущую версию и APK из releases (только если поля ещё пустые).
+update public.apps a set version = r.version, apk_path = r.apk_path, release_notes = coalesce(a.release_notes, r.description)
+from (select version, apk_path, description from public.releases where published order by created_at desc limit 1) r
+where a.slug = 'bluephonesim' and a.version is null and a.apk_path is null and a.download_url is null;
