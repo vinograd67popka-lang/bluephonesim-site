@@ -36,3 +36,23 @@ html{background:#070d1d}body{background:radial-gradient(ellipse at 78% 12%,rgba(
 /* Admin area follows the same midnight palette */
 .admin-body{background:radial-gradient(ellipse at 80% 0%,#1d3764 0,transparent 42%),#070d1d}.admin-wrap{color:#eef3ff}.admin-heading p,.muted{color:#9aaaca}.panel{background:linear-gradient(145deg,#111f3d,#0c1730);border:1px solid #9abfff24;border-radius:20px;box-shadow:0 24px 70px #0005}.panel h2,.admin-heading h1{color:#f1f6ff}.form label{color:#c2d0e9}.form input:not([type=file]):not([type=checkbox]),.form textarea{background:#09142b;border:1px solid #7899cf38;color:#eef4ff;border-radius:10px}.form input::placeholder,.form textarea::placeholder{color:#7185aa}.form input:focus,.form textarea:focus{border-color:#8eb8ff;box-shadow:0 0 0 3px #8eb8ff18}.form small{color:#8297bc}.button-outline{background:#15264a;border:1px solid #8eb8ff44;color:#e5efff}.admin-releases{border-color:var(--line)}.admin-release{border-color:var(--line)}.admin-release b{color:#eaf2ff}.admin-release small{color:#92a6cb}.mini-button{background:#20375f;color:#e5efff}.notice{background:#172b4d;color:#b5c6e4}.notice b{color:#e6f0ff}.form-message{color:#a8caff}
 @media(max-width:760px){.hero{min-height:620px}.hero h1{letter-spacing:-4px}.hero-decoration{opacity:.36}.about{border-color:var(--line)}}
+
+/* BluePhoneSIM visual cleanup */
+.brand-avatar{width:36px;height:36px;display:block;object-fit:cover;border-radius:11px;box-shadow:0 4px 18px #1675ff22}
+.hero{background:transparent}
+.hero-decoration{width:min(430px,48vw);height:auto;aspect-ratio:1;right:2%;top:50%;transform:translateY(-50%);display:block;opacity:1;pointer-events:none}
+.hero-game-avatar{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;border-radius:28%;opacity:.22;filter:saturate(.88) brightness(.78) drop-shadow(0 0 34px #176bff45);animation:gameAvatarFloat 9s ease-in-out infinite;transform-origin:center}
+.hero-orb{opacity:.35}
+.platform-note,.hero-bottom{display:none!important}
+.section-kicker{letter-spacing:1.6px}
+@keyframes gameAvatarFloat{0%,100%{transform:translate3d(0,0,0) rotate(-3deg) scale(.98);filter:saturate(.82) brightness(.72) drop-shadow(0 0 24px #176bff35)}50%{transform:translate3d(0,-13px,0) rotate(2deg) scale(1.025);filter:saturate(1) brightness(.88) drop-shadow(0 0 42px #176bff65)}}
+@media(max-width:700px){
+ .hero{min-height:650px;padding-block:60px 40px;align-items:flex-start}
+ .hero-content{max-width:100%}
+ .hero-decoration{width:min(82vw,360px);height:auto;aspect-ratio:1;right:50%;top:auto;bottom:28px;transform:translateX(50%)}
+ .hero-game-avatar{opacity:.24}
+ .hero h1{font-size:clamp(43px,11vw,60px);letter-spacing:-2.8px}
+ .hero-description{max-width:95%}
+ .hero-actions{gap:20px;flex-wrap:wrap}
+}
+@media(prefers-reduced-motion:reduce){.hero-game-avatar{animation:none}}
