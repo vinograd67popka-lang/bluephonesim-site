@@ -31,3 +31,14 @@ using ((auth.jwt() ->> 'email') = 'bluephonesimulator@gmail.com');
 insert into public.apps (slug, name, type, description, published, sort_order)
 values ('custcalculator', 'CUSTcalculator', 'Калькулятор', 'Калькулятор.', true, 20)
 on conflict (slug) do nothing;
+-- Права доступа (нужны, иначе будет "permission denied for table apps").
+grant usage on schema public to anon, authenticated;
+grant select on public.apps to anon;
+grant select, insert, update, delete on public.apps to authenticated;
+grant delete on public.releases to authenticated;
+-- Запись игры BluePhoneSIM: через неё в админке меняются название, иконка и описание.
+-- Версия, APK и список изменений по-прежнему берутся из таблицы releases.
+insert into public.apps (slug, name, type, description, published, sort_order)
+values ('bluephonesim', 'BluePhoneSIM', 'Android-игра', 'Кликер с кейсами, из которых выпадают телефоны.', true, 10)
+on conflict (slug) do nothing;
+notify pgrst, 'reload schema';
